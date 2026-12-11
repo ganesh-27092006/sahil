@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker System</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div>
+        <h1>Expense Tracker System</h1>
+        <p class="subtitle">Personal Income &amp; Expense Management</p>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn btn-secondary theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+          <span class="theme-icon" aria-hidden="true">&#9790;</span>
+          <span class="theme-label">Night Mode</span>
+        </button>
+        <button id="refreshBtn" class="btn btn-secondary" title="Sync with Google Sheets">
+          &#8635; Refresh Data
+        </button>
+      </div>
+    </header>
+
+    <!-- Summary Cards -->
+    <section class="summary-grid">
+      <div class="card summary-card income">
+        <span class="card-label">Total Income</span>
+        <h2 id="totalIncome">&#8377;0.00</h2>
+      </div>
+      <div class="card summary-card expense">
+        <span class="card-label">Total Expenses</span>
+        <h2 id="totalExpense">&#8377;0.00</h2>
+      </div>
+      <div class="card summary-card balance">
+        <span class="card-label">Remaining Balance</span>
+        <h2 id="remainingBalance">&#8377;0.00</h2>
+      </div>
+    </section>
+
+    <!-- Main Layout: Form + Records Table -->
+    <main class="main-grid">
+      <!-- Add / Update Form -->
+      <section class="card form-section">
+        <h3 id="formTitle">Add New Transaction</h3>
+        <form id="transactionForm">
+          <input type="hidden" id="txnId" />
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="txnType">Type *</label>
+              <select id="txnType" required>
+                <option value="Expense">Expense</option>
+                <option value="Income">Income</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="txnDate">Date *</label>
+              <input type="date" id="txnDate" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="txnCategory">Category *</label>
+              <select id="txnCategory" required>
+                <option value="Food & Dining">Food &amp; Dining</option>
+                <option value="Travel & Fuel">Travel &amp; Fuel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills & Utilities">Bills &amp; Utilities</option>
+                <option value="Education">Education</option>
+                <option value="Health & Fitness">Health &amp; Fitness</option>
+                <option value="Salary">Salary</option>
+                <option value="Freelance / Business">Freelance / Business</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="txnAmount">Amount (&#8377;) *</label>
+              <input type="number" id="txnAmount" step="0.01" min="0.01" placeholder="0.00" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="txnPayment">Payment Method *</label>
+            <select id="txnPayment" required>
+              <option value="UPI">UPI</option>
+              <option value="Cash">Cash</option>
+              <option value="Debit/Credit Card">Debit/Credit Card</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="txnDescription">Description</label>
+            <input type="text" id="txnDescription" placeholder="e.g., Grocery shopping, Monthly salary..." />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submitBtn" class="btn btn-primary">Save Transaction</button>
+            <button type="button" id="cancelEditBtn" class="btn btn-outline hidden">Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Transaction History & Search -->
+      <section class="card table-section">
+        <div class="table-header">
+          <h3>Transaction History</h3>
+          <div class="filters">
+            <input type="text" id="searchInput" placeholder="Search category or description..." />
+            <select id="filterType">
+              <option value="All">All Types</option>
+              <option value="Income">Income Only</option>
+              <option value="Expense">Expense Only</option>
+            </select>
+            <label class="date-filter">
+              <span>From</span>
+              <input type="date" id="filterDateFrom" aria-label="Filter transactions from date" />
+            </label>
+            <label class="date-filter">
+              <span>To</span>
+              <input type="date" id="filterDateTo" aria-label="Filter transactions to date" />
+            </label>
+          </div>
+        </div>
+
+        <div id="loader" class="loader hidden">Syncing with Google Sheets...</div>
+
+        <div class="table-wrapper">
+          <table id="transactionsTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Category</th>
+                <th>Payment</th>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="transactionsBody">
+              <!-- Rows injected dynamically by script.js -->
+            </tbody>
+          </table>
+          <p id="emptyState" class="empty-state hidden">No transactions found. Add your first entry!</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Status Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Made with care by <strong>Sahil Bhagat</strong></p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
